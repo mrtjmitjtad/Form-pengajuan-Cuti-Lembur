@@ -641,4 +641,301 @@
           </tr>
           <tr>
             <td class="text-gray-900">Tanggal Selesai Izin</td>
-            <td><span contenteditable="true" id="c-tgl-selesai"
+            <td><span contenteditable="true" id="c-tgl-selesai" class="editable min-w-[180px]"></span></td>
+          </tr>
+          <tr>
+            <td class="text-gray-900">Jumlah Hari</td>
+            <td><span contenteditable="true" id="c-jumlah-hari" class="editable font-semibold min-w-[100px]"></span></td>
+          </tr>
+          <tr>
+            <td class="text-gray-900 leading-tight">Tanggal Mulai Bekerja<br>Kembali</td>
+            <td><span contenteditable="true" id="c-tgl-kembali" class="editable min-w-[180px]"></span></td>
+          </tr>
+          <tr>
+            <td class="text-gray-900">Alamat Selama Izin</td>
+            <td><textarea id="c-alamat" rows="2" class="editable-area text-xs flex-1 leading-relaxed" placeholder=""></textarea></td>
+          </tr>
+        </table>
+
+        <!-- BORDERED BOX FOR ALASAN IZIN -->
+        <div class="text-xs mb-6">
+          <div class="border border-gray-600 p-2.5">
+            <label class="text-gray-900 block mb-1 font-medium">Keterangan Alasan Izin:</label>
+            <textarea id="c-alasan" rows="3" class="editable-area text-xs leading-relaxed" placeholder=""></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Section: TTD & PDF Official Footer -->
+      <div class="mt-auto">
+        <!-- Tanda Tangan Dual Columns -->
+        <div class="grid grid-cols-2 gap-16 text-xs mb-6">
+          <!-- Karyawan -->
+          <div class="text-center relative signature-pad-container">
+            <div class="font-normal text-gray-900 mb-1">Karyawan</div>
+            <div class="relative h-20 w-full flex items-center justify-center my-1">
+              <canvas id="canvas-cuti-karyawan" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+              <button onclick="clearCanvas('canvas-cuti-karyawan')" class="signature-actions absolute top-0 right-0 text-[10px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
+            </div>
+            <div class="pt-1">
+              <span>(</span><span contenteditable="true" id="c-nama-karyawan-ttd" class="editable font-medium min-w-[140px] text-center"></span><span>)</span>
+            </div>
+            <div class="text-[11px] text-gray-800 mt-0.5">Nama & Tanda Tangan</div>
+            <div class="text-[11px] text-gray-800 mt-0.5 flex justify-center items-center">
+              <span>Tanggal: </span>
+              <span contenteditable="true" id="c-tgl-ttd-karyawan" class="editable ml-1 min-w-[100px]"></span>
+            </div>
+          </div>
+
+          <!-- User -->
+          <div class="text-center relative signature-pad-container">
+            <div class="font-normal text-gray-900 mb-1">Disetujui Oleh</div>
+            <div class="relative h-20 w-full flex items-center justify-center my-1">
+              <canvas id="canvas-cuti-user" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+              <button onclick="clearCanvas('canvas-cuti-user')" class="signature-actions absolute top-0 right-0 text-[10px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
+            </div>
+            <div class="pt-1">
+              <span>(</span><span contenteditable="true" id="c-nama-user-ttd" class="editable font-medium min-w-[140px] text-center">Muhammad Rizqy Rizal</span><span>)</span>
+            </div>
+            <div class="text-[11px] text-gray-800 mt-0.5">Nama & Tanda Tangan</div>
+            <div class="text-[11px] text-gray-800 mt-0.5 flex justify-center items-center">
+              <span>Tanggal: </span>
+              <span contenteditable="true" id="c-tgl-ttd-user" class="editable ml-1 min-w-[100px]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official PDF Footer Address & Page Info -->
+        <div class="pt-2 text-[9px] flex justify-between items-center leading-tight border-t border-gray-300">
+          <div class="pl-3 border-l-4 border-blue-600 text-blue-900 space-y-0.5">
+            <p class="font-semibold">PT Moda Integrasi Transportasi Jabodetabek</p>
+            <p>Transport Hub Lantai 5</p>
+            <p>Jalan Ps. Blora No. 24, Dukuh Atas</p>
+            <p>Jakarta 10310, Indonesia</p>
+            <p>Telp. (021) 3000 1919</p>
+            <p>Email: info@mitj.co.id</p>
+          </div>
+
+          <div class="text-center space-y-1 mx-auto">
+            <p class="font-semibold text-gray-900">Halaman 1</p>
+            <p class="italic text-[8px] text-gray-600 max-w-[250px] leading-tight">
+              Dokumen ini ditandatangani secara elektronik yang memiliki kekuatan dan akibat hukum yang sah selayaknya tanda tangan basah.
+            </p>
+          </div>
+          <div class="w-[120px]"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+      document.getElementById(tabId).classList.remove('hidden');
+      document.getElementById(tabId).classList.add('active');
+
+      if (tabId === 'tab-lembur') {
+        document.getElementById('btn-tab-lembur').classList.add('active');
+        document.getElementById('controls-lembur').classList.remove('hidden');
+        document.getElementById('controls-cuti').classList.add('hidden');
+      } else {
+        document.getElementById('btn-tab-cuti').classList.add('active');
+        document.getElementById('controls-cuti').classList.remove('hidden');
+        document.getElementById('controls-lembur').classList.add('hidden');
+      }
+
+      setTimeout(initSignaturePads, 100);
+    }
+
+    function initSignaturePads() {
+      const canvasIds = ['canvas-1-1', 'canvas-1-2', 'canvas-2-1', 'canvas-2-2', 'canvas-cuti-karyawan', 'canvas-cuti-user'];
+
+      canvasIds.forEach(id => {
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          ctx.strokeStyle = '#000080';
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+        }
+
+        resizeCanvas();
+
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function getPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+          };
+        }
+
+        function startDrawing(e) {
+          isDrawing = true;
+          const pos = getPos(e);
+          lastX = pos.x;
+          lastY = pos.y;
+        }
+
+        function draw(e) {
+          if (!isDrawing) return;
+          e.preventDefault();
+          const pos = getPos(e);
+
+          ctx.beginPath();
+          ctx.moveTo(lastX, lastY);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+
+          lastX = pos.x;
+          lastY = pos.y;
+        }
+
+        function stopDrawing() {
+          isDrawing = false;
+        }
+
+        canvas.onmousedown = startDrawing;
+        canvas.onmousemove = draw;
+        canvas.onmouseup = stopDrawing;
+        canvas.onmouseleave = stopDrawing;
+
+        canvas.ontouchstart = startDrawing;
+        canvas.ontouchend = stopDrawing;
+      });
+    }
+
+    function clearCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function clearLemburFields() {
+      const ids = ['f1-nama', 'f1-nik', 'f1-posisi', 'f1-tanggal', 'f1-jam-mulai', 'f1-jam-selesai', 'f1-durasi', 'f1-tgl-ttd', 'f1-nama-diajukan', 'f2-nama', 'f2-nik', 'f2-posisi', 'f2-tanggal', 'f2-jam-mulai', 'f2-jam-selesai', 'f2-durasi', 'f2-tgl-ttd', 'f2-nama-diajukan'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
+      document.getElementById('f1-nama-disetujui').textContent = 'Muhammad Rizqy Rizal';
+      document.getElementById('f2-nama-disetujui').textContent = 'Muhammad Rizqy Rizal';
+
+      document.getElementById('f1-deskripsi').value = '';
+      document.getElementById('f2-deskripsi').value = '';
+
+      ['f1-hk', 'f1-hl', 'f1-hln', 'f2-hk', 'f2-hl', 'f2-hln'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+
+      ['canvas-1-1', 'canvas-1-2', 'canvas-2-1', 'canvas-2-2'].forEach(clearCanvas);
+    }
+
+    function clearCutiFields() {
+      const ids = ['c-nama', 'c-nik', 'c-jabatan', 'c-unit', 'c-ket-lainnya', 'c-tgl-mulai', 'c-tgl-selesai', 'c-jumlah-hari', 'c-tgl-kembali', 'c-nama-karyawan-ttd', 'c-tgl-ttd-karyawan', 'c-nama-user-ttd', 'c-tgl-ttd-user'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
+      document.getElementById('c-nama-user-ttd').textContent = 'Muhammad Rizqy Rizal';
+
+      document.getElementById('c-alamat').value = '';
+      document.getElementById('c-alasan').value = '';
+
+      ['c-jenis-sakit', 'c-jenis-keagamaan', 'c-jenis-pendidikan', 'c-jenis-lainnya'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+
+      ['canvas-cuti-karyawan', 'canvas-cuti-user'].forEach(clearCanvas);
+    }
+
+    function copyForm1ToForm2() {
+      document.getElementById('f2-nama').textContent = document.getElementById('f1-nama').textContent;
+      document.getElementById('f2-nik').textContent = document.getElementById('f1-nik').textContent;
+      document.getElementById('f2-posisi').textContent = document.getElementById('f1-posisi').textContent;
+      document.getElementById('f2-tanggal').textContent = document.getElementById('f1-tanggal').textContent;
+
+      document.getElementById('f2-hk').checked = document.getElementById('f1-hk').checked;
+      document.getElementById('f2-hl').checked = document.getElementById('f1-hl').checked;
+      document.getElementById('f2-hln').checked = document.getElementById('f1-hln').checked;
+
+      document.getElementById('f2-jam-mulai').textContent = document.getElementById('f1-jam-mulai').textContent;
+      document.getElementById('f2-jam-selesai').textContent = document.getElementById('f1-jam-selesai').textContent;
+      document.getElementById('f2-durasi').textContent = document.getElementById('f1-durasi').textContent;
+      document.getElementById('f2-deskripsi').value = document.getElementById('f1-deskripsi').value;
+
+      document.getElementById('f2-tgl-ttd').textContent = document.getElementById('f1-tgl-ttd').textContent;
+      document.getElementById('f2-nama-diajukan').textContent = document.getElementById('f1-nama-diajukan').textContent;
+      document.getElementById('f2-nama-disetujui').textContent = document.getElementById('f1-nama-disetujui').textContent;
+
+      const c11 = document.getElementById('canvas-1-1');
+      const c21 = document.getElementById('canvas-2-1');
+      const ctx21 = c21.getContext('2d');
+      ctx21.clearRect(0, 0, c21.width, c21.height);
+      ctx21.drawImage(c11, 0, 0);
+
+      const c12 = document.getElementById('canvas-1-2');
+      const c22 = document.getElementById('canvas-2-2');
+      const ctx22 = c22.getContext('2d');
+      ctx22.clearRect(0, 0, c22.width, c22.height);
+      ctx22.drawImage(c12, 0, 0);
+    }
+
+    function printLembur(mode) {
+      if (mode === 'single') {
+        document.body.classList.add('print-mode-single-lembur');
+      } else {
+        document.body.classList.remove('print-mode-single-lembur');
+      }
+      setTimeout(() => {
+        window.print();
+      }, 100);
+    }
+
+    // Otomatis salin nama karyawan ke kolom nama pada tanda tangan.
+    function setupAutoEmployeeName() {
+      const namePairs = [
+        ['f1-nama', 'f1-nama-diajukan'],
+        ['f2-nama', 'f2-nama-diajukan'],
+        ['c-nama', 'c-nama-karyawan-ttd']
+      ];
+
+      namePairs.forEach(([employeeNameId, signatureNameId]) => {
+        const employeeName = document.getElementById(employeeNameId);
+        const signatureName = document.getElementById(signatureNameId);
+        if (!employeeName || !signatureName) return;
+
+        employeeName.addEventListener('input', () => {
+          signatureName.textContent = employeeName.textContent;
+        });
+      });
+    }
+
+    window.onload = function() {
+      initSignaturePads();
+      setupAutoEmployeeName();
+    };
+  </script>
+</body>
+</html>
