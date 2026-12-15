@@ -225,6 +225,11 @@
       }
     }
 
+    .signature-image { pointer-events: none; z-index: 0; }
+    .signature-draw { z-index: 1; touch-action: none; cursor: crosshair; }
+    .signature-actions { z-index: 2; }
+    @media print { .signature-draw { pointer-events: none; } }
+
     .tab-btn.active {
       background-color: #2563eb;
       color: white;
@@ -396,7 +401,9 @@
             <div class="border border-black p-1 text-center signature-pad-container relative">
               <div class="text-[11px] mb-1">Diajukan oleh</div>
               <div class="relative h-14 w-full flex items-center justify-center">
-                <canvas id="canvas-1-1" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                <img id="canvas-1-1" class="signature-image absolute inset-0 w-full h-full object-contain" alt="Tanda tangan" style="display:none;">
+                <canvas id="draw-canvas-1-1" class="signature-draw absolute inset-0 w-full h-full" aria-label="Area coret tanda tangan"></canvas>
+                <input type="file" accept="image/png,image/jpeg,image/jpg" class="signature-actions absolute left-0 bottom-0 text-[9px] max-w-[150px]" onchange="loadSignatureImage(event, 'canvas-1-1')" title="Pilih gambar tanda tangan">
                 <button onclick="clearCanvas('canvas-1-1')" class="signature-actions absolute top-0 right-0 text-[9px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
               </div>
               <div class="border-t border-dotted border-black pt-0.5 mt-0.5">
@@ -407,7 +414,9 @@
             <div class="border border-black p-1 text-center signature-pad-container relative">
               <div class="text-[11px] mb-1">Disetujui oleh</div>
               <div class="relative h-14 w-full flex items-center justify-center">
-                <canvas id="canvas-1-2" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                <img id="canvas-1-2" class="signature-image absolute inset-0 w-full h-full object-contain" alt="Tanda tangan" style="display:none;">
+                <canvas id="draw-canvas-1-2" class="signature-draw absolute inset-0 w-full h-full" aria-label="Area coret tanda tangan"></canvas>
+                <input type="file" accept="image/png,image/jpeg,image/jpg" class="signature-actions absolute left-0 bottom-0 text-[9px] max-w-[150px]" onchange="loadSignatureImage(event, 'canvas-1-2')" title="Pilih gambar tanda tangan">
                 <button onclick="clearCanvas('canvas-1-2')" class="signature-actions absolute top-0 right-0 text-[9px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
               </div>
               <div class="border-t border-dotted border-black pt-0.5 mt-0.5">
@@ -524,7 +533,9 @@
             <div class="border border-black p-1 text-center signature-pad-container relative">
               <div class="text-[11px] mb-1">Diajukan oleh</div>
               <div class="relative h-14 w-full flex items-center justify-center">
-                <canvas id="canvas-2-1" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                <img id="canvas-2-1" class="signature-image absolute inset-0 w-full h-full object-contain" alt="Tanda tangan" style="display:none;">
+                <canvas id="draw-canvas-2-1" class="signature-draw absolute inset-0 w-full h-full" aria-label="Area coret tanda tangan"></canvas>
+                <input type="file" accept="image/png,image/jpeg,image/jpg" class="signature-actions absolute left-0 bottom-0 text-[9px] max-w-[150px]" onchange="loadSignatureImage(event, 'canvas-2-1')" title="Pilih gambar tanda tangan">
                 <button onclick="clearCanvas('canvas-2-1')" class="signature-actions absolute top-0 right-0 text-[9px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
               </div>
               <div class="border-t border-dotted border-black pt-0.5 mt-0.5">
@@ -535,7 +546,9 @@
             <div class="border border-black p-1 text-center signature-pad-container relative">
               <div class="text-[11px] mb-1">Disetujui oleh</div>
               <div class="relative h-14 w-full flex items-center justify-center">
-                <canvas id="canvas-2-2" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                <img id="canvas-2-2" class="signature-image absolute inset-0 w-full h-full object-contain" alt="Tanda tangan" style="display:none;">
+                <canvas id="draw-canvas-2-2" class="signature-draw absolute inset-0 w-full h-full" aria-label="Area coret tanda tangan"></canvas>
+                <input type="file" accept="image/png,image/jpeg,image/jpg" class="signature-actions absolute left-0 bottom-0 text-[9px] max-w-[150px]" onchange="loadSignatureImage(event, 'canvas-2-2')" title="Pilih gambar tanda tangan">
                 <button onclick="clearCanvas('canvas-2-2')" class="signature-actions absolute top-0 right-0 text-[9px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
               </div>
               <div class="border-t border-dotted border-black pt-0.5 mt-0.5">
@@ -674,7 +687,9 @@
           <div class="text-center relative signature-pad-container">
             <div class="font-normal text-gray-900 mb-1">Karyawan</div>
             <div class="relative h-20 w-full flex items-center justify-center my-1">
-              <canvas id="canvas-cuti-karyawan" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+              <img id="canvas-cuti-karyawan" class="signature-image absolute inset-0 w-full h-full object-contain" alt="Tanda tangan" style="display:none;">
+                <canvas id="draw-canvas-cuti-karyawan" class="signature-draw absolute inset-0 w-full h-full" aria-label="Area coret tanda tangan"></canvas>
+                <input type="file" accept="image/png,image/jpeg,image/jpg" class="signature-actions absolute left-0 bottom-0 text-[9px] max-w-[150px]" onchange="loadSignatureImage(event, 'canvas-cuti-karyawan')" title="Pilih gambar tanda tangan">
               <button onclick="clearCanvas('canvas-cuti-karyawan')" class="signature-actions absolute top-0 right-0 text-[10px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
             </div>
             <div class="pt-1">
@@ -691,7 +706,9 @@
           <div class="text-center relative signature-pad-container">
             <div class="font-normal text-gray-900 mb-1">Disetujui Oleh</div>
             <div class="relative h-20 w-full flex items-center justify-center my-1">
-              <canvas id="canvas-cuti-user" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+              <img id="canvas-cuti-user" class="signature-image absolute inset-0 w-full h-full object-contain" alt="Tanda tangan" style="display:none;">
+                <canvas id="draw-canvas-cuti-user" class="signature-draw absolute inset-0 w-full h-full" aria-label="Area coret tanda tangan"></canvas>
+                <input type="file" accept="image/png,image/jpeg,image/jpg" class="signature-actions absolute left-0 bottom-0 text-[9px] max-w-[150px]" onchange="loadSignatureImage(event, 'canvas-cuti-user')" title="Pilih gambar tanda tangan">
               <button onclick="clearCanvas('canvas-cuti-user')" class="signature-actions absolute top-0 right-0 text-[10px] text-gray-400 hover:text-red-600 p-0.5">Reset</button>
             </div>
             <div class="pt-1">
@@ -751,84 +768,61 @@
         document.getElementById('controls-lembur').classList.add('hidden');
       }
 
-      setTimeout(initSignaturePads, 100);
+      setTimeout(() => { initSignaturePads(); document.querySelectorAll(".signature-draw").forEach(c => c._resizeSignature && c._resizeSignature()); }, 120);
     }
 
     function initSignaturePads() {
-      const canvasIds = ['canvas-1-1', 'canvas-1-2', 'canvas-2-1', 'canvas-2-2', 'canvas-cuti-karyawan', 'canvas-cuti-user'];
-
-      canvasIds.forEach(id => {
-        const canvas = document.getElementById(id);
-        if (!canvas) return;
+      const ids = ['canvas-1-1', 'canvas-1-2', 'canvas-2-1', 'canvas-2-2', 'canvas-cuti-karyawan', 'canvas-cuti-user'];
+      ids.forEach(imageId => {
+        const canvas = document.getElementById('draw-' + imageId);
+        if (!canvas || canvas.dataset.ready === '1') return;
         const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
+        const resize = () => {
           const rect = canvas.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) return;
-          canvas.width = rect.width;
-          canvas.height = rect.height;
-          ctx.strokeStyle = '#000080';
-          ctx.lineWidth = 2;
-          ctx.lineCap = 'round';
-        }
-
-        resizeCanvas();
-
-        let isDrawing = false;
-        let lastX = 0;
-        let lastY = 0;
-
-        function getPos(e) {
-          const rect = canvas.getBoundingClientRect();
-          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-          return {
-            x: clientX - rect.left,
-            y: clientY - rect.top
-          };
-        }
-
-        function startDrawing(e) {
-          isDrawing = true;
-          const pos = getPos(e);
-          lastX = pos.x;
-          lastY = pos.y;
-        }
-
-        function draw(e) {
-          if (!isDrawing) return;
-          e.preventDefault();
-          const pos = getPos(e);
-
-          ctx.beginPath();
-          ctx.moveTo(lastX, lastY);
-          ctx.lineTo(pos.x, pos.y);
-          ctx.stroke();
-
-          lastX = pos.x;
-          lastY = pos.y;
-        }
-
-        function stopDrawing() {
-          isDrawing = false;
-        }
-
-        canvas.onmousedown = startDrawing;
-        canvas.onmousemove = draw;
-        canvas.onmouseup = stopDrawing;
-        canvas.onmouseleave = stopDrawing;
-
-        canvas.ontouchstart = startDrawing;
-        canvas.ontouchend = stopDrawing;
+          if (!rect.width || !rect.height) return;
+          const old = document.createElement('canvas');
+          old.width = canvas.width; old.height = canvas.height;
+          old.getContext('2d').drawImage(canvas, 0, 0);
+          canvas.width = Math.round(rect.width * (window.devicePixelRatio || 1));
+          canvas.height = Math.round(rect.height * (window.devicePixelRatio || 1));
+          ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+          ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000080';
+          if (old.width && old.height) ctx.drawImage(old, 0, 0, rect.width, rect.height);
+        };
+        resize();
+        let drawing = false;
+        const pos = e => { const r = canvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+        canvas.addEventListener('pointerdown', e => { drawing = true; canvas.setPointerCapture(e.pointerId); const q=pos(e); ctx.beginPath(); ctx.moveTo(q.x,q.y); e.preventDefault(); });
+        canvas.addEventListener('pointermove', e => { if (!drawing) return; const q=pos(e); ctx.lineTo(q.x,q.y); ctx.stroke(); e.preventDefault(); });
+        const stop = () => { drawing = false; };
+        canvas.addEventListener('pointerup', stop); canvas.addEventListener('pointercancel', stop); canvas.addEventListener('lostpointercapture', stop);
+        canvas.dataset.ready = '1';
+        canvas._resizeSignature = resize;
       });
     }
 
-    function clearCanvas(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function loadSignatureImage(event, imageId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!['image/png', 'image/jpeg'].includes(file.type)) {
+        alert('Pilih file gambar PNG atau JPG.'); event.target.value = ''; return;
       }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imageId);
+        img.src = e.target.result; img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCanvas(imageId) {
+      const img = document.getElementById(imageId);
+      if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
+      const draw = document.getElementById('draw-' + imageId);
+      if (draw) { const ctx=draw.getContext('2d'); ctx.clearRect(0,0,draw.width,draw.height); }
+      const container = img && img.parentElement;
+      const input = container && container.querySelector('input[type="file"]');
+      if (input) input.value = '';
     }
 
     function clearLemburFields() {
@@ -889,17 +883,20 @@
       document.getElementById('f2-nama-diajukan').textContent = document.getElementById('f1-nama-diajukan').textContent;
       document.getElementById('f2-nama-disetujui').textContent = document.getElementById('f1-nama-disetujui').textContent;
 
-      const c11 = document.getElementById('canvas-1-1');
-      const c21 = document.getElementById('canvas-2-1');
-      const ctx21 = c21.getContext('2d');
-      ctx21.clearRect(0, 0, c21.width, c21.height);
-      ctx21.drawImage(c11, 0, 0);
-
-      const c12 = document.getElementById('canvas-1-2');
-      const c22 = document.getElementById('canvas-2-2');
-      const ctx22 = c22.getContext('2d');
-      ctx22.clearRect(0, 0, c22.width, c22.height);
-      ctx22.drawImage(c12, 0, 0);
+      ['canvas-1-1', 'canvas-1-2'].forEach((sourceId, index) => {
+        const targetId = index === 0 ? 'canvas-2-1' : 'canvas-2-2';
+        const source = document.getElementById(sourceId);
+        const target = document.getElementById(targetId);
+        target.src = source.src || '';
+        target.style.display = source.src ? 'block' : 'none';
+        const sourceDraw = document.getElementById('draw-' + sourceId);
+        const targetDraw = document.getElementById('draw-' + targetId);
+        if (sourceDraw && targetDraw) {
+          const tctx = targetDraw.getContext('2d');
+          tctx.clearRect(0, 0, targetDraw.width, targetDraw.height);
+          if (sourceDraw.width && sourceDraw.height) tctx.drawImage(sourceDraw, 0, 0, targetDraw.width, targetDraw.height);
+        }
+      });
     }
 
     function printLembur(mode) {
